@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhaba Cafe — Cafe &amp; Restaurant with Live Music, Begusarai</title>
+<meta name="description" content="Dhaba Cafe, GD College Road near Mamta Hotel, Begusarai — cafe & restaurant with live music. Home delivery & table booking, 11 AM – 9 PM, all 7 days. ₹450 for two.">
+<style>
+  :root{--terra:#b4552d;--terra-deep:#8f3f1e;--terra-soft:#f6e3d3;--espresso:#2b1d16;--cream:#faf3ea;--paper:#fffaf4;--ink:#2b1d16;--muted:#7a6a5e;--line:#ecdcc8;--leaf:#4a7a3f;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  a{color:inherit}
+  .topbar{background:var(--espresso);color:#f3ddc8;text-align:center;padding:9px 14px;font-size:13.5px;letter-spacing:.1em}
+  .topbar b{color:#f6c89a}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,243,234,.96);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-bottom:1px solid var(--line)}
+  .logo{font-size:24px;font-weight:bold;letter-spacing:.04em;color:var(--espresso)}
+  .logo span{color:var(--terra)}
+  .logo small{display:block;font-size:10.5px;letter-spacing:.32em;color:var(--muted);font-weight:normal}
+  nav a{color:var(--espresso);text-decoration:none;margin:0 13px;font-size:15.5px}
+  nav a:hover{color:var(--terra)}
+  .order-btn{background:var(--terra);color:#fff;border:none;padding:11px 20px;border-radius:30px;font-weight:bold;cursor:pointer;font-size:15px;font-family:inherit}
+  .order-btn:hover{background:var(--terra-deep)}
+  .hero{position:relative;min-height:560px;display:flex;align-items:flex-end;justify-content:flex-start;color:#fff;background:#2b1d16 url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,29,22,.88) 0%,rgba(43,29,22,.35) 55%,rgba(43,29,22,.15) 100%)}
+  .hero-inner{position:relative;z-index:2;padding:70px 26px 54px;max-width:900px}
+  .eyebrow{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#f6c89a;font-weight:bold}
+  .hero h1{font-size:clamp(40px,7vw,72px);line-height:1.05;margin:12px 0 10px}
+  .hero h1 em{color:#f6c89a;font-style:italic}
+  .hero p{font-size:19px;margin:10px 0 24px;color:#f7ead9;max-width:640px}
+  .btn{display:inline-block;background:var(--terra);color:#fff;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:17px;border:none;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--terra-deep)}
+  .btn.ghost{background:rgba(255,250,244,.12);color:#fff;border:2px solid #f6c89a}
+  .btn.ghost:hover{background:rgba(246,200,154,.22)}
+  .btn.light{background:#fffaf4;color:var(--terra-deep)}
+  .strip{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:24px 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .chip{background:var(--terra-soft);border:1px solid var(--line);border-radius:30px;padding:10px 20px;font-size:15px}
+  .chip b{color:var(--terra-deep)}
+  section{padding:58px 20px;max-width:1180px;margin:0 auto}
+  h2{text-align:center;font-size:34px;color:var(--espresso)}
+  .sub{text-align:center;color:var(--muted);margin:8px auto 28px;font-size:16.5px;max-width:640px}
+  .rule{width:70px;height:3px;background:var(--terra);margin:12px auto 26px}
+  .filters{text-align:center;margin-bottom:26px}
+  .filters button{border:1px solid var(--terra);background:#fff;color:var(--terra-deep);padding:9px 20px;margin:4px;border-radius:30px;cursor:pointer;font-size:15px;font-family:inherit}
+  .filters button.active,.filters button:hover{background:var(--terra);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
+  .card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 3px 14px rgba(43,29,22,.07);display:flex;flex-direction:column}
+  .card img{width:100%;height:210px;object-fit:cover;display:block}
+  .card-body{padding:16px 18px;display:flex;flex-direction:column;flex:1}
+  .tag{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:bold}
+  .card h3{font-size:21px;margin:6px 0 4px}
+  .card p.desc{font-size:14.5px;color:var(--muted);flex:1}
+  .price{font-size:17px;font-weight:bold;margin:12px 0 4px;color:var(--terra-deep)}
+  .price small{font-size:13px;color:var(--muted);font-weight:normal}
+  .add-btn{background:var(--espresso);color:#f6c89a;border:none;padding:11px;border-radius:10px;cursor:pointer;font-size:15px;font-family:inherit;margin-top:10px}
+  .add-btn:hover{background:#1d130e}
+  .note{font-size:13.5px;color:var(--muted);text-align:center;margin-top:20px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr}nav{display:none}}
+  .mode-toggle{display:flex;gap:10px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
+  .mode-toggle button{border:2px solid var(--terra);background:#fff;color:var(--terra-deep);padding:12px 22px;border-radius:30px;cursor:pointer;font-size:16px;font-family:inherit;font-weight:bold}
+  .mode-toggle button.active{background:var(--terra);color:#fff}
+  .mode-note{text-align:center;font-size:15px;color:var(--leaf);font-weight:bold;margin-bottom:22px}
+  .hours{width:100%;border-collapse:collapse}
+  .hours td{padding:10px 6px;border-bottom:1px solid var(--line);font-size:16px}
+  .hours tr.today td{font-weight:bold;color:var(--terra-deep);background:var(--terra-soft)}
+  .open-pill{display:inline-block;padding:7px 18px;border-radius:30px;font-weight:bold;font-size:15px;margin-bottom:14px}
+  .open-pill.open{background:#e2f2df;color:#2c6b24}
+  .open-pill.closed{background:#fbe7e7;color:#9b1c1c}
+  form label{display:block;font-weight:bold;margin:12px 0 4px}
+  form input,form select,form textarea{width:100%;padding:12px;border:1px solid #d9c3ab;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+  .call-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  .music{background:var(--espresso);color:#f3e2cf;border-radius:20px;padding:40px 30px;text-align:center}
+  .music h2{color:#fff}
+  .music p{max-width:620px;margin:10px auto 22px;font-size:17px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .gallery img{width:100%;height:220px;object-fit:cover;border-radius:16px;display:block}
+  .gallery p{font-size:13px;color:var(--muted);margin-top:6px}
+  footer{background:var(--espresso);color:#cdb9a4;padding:36px 20px;text-align:center;font-size:14.5px}
+  footer a{color:#f6c89a}
+  .drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100%;background:#fff;box-shadow:-4px 0 24px rgba(0,0,0,.3);z-index:100;transition:right .3s;display:flex;flex-direction:column}
+  .drawer.open{right:0}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px;background:var(--espresso);color:#fff}
+  .drawer-head button{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+  .drawer-body{flex:1;overflow-y:auto;padding:16px}
+  .cart-item{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+  .cart-item img{width:70px;height:70px;object-fit:cover;border-radius:10px}
+  .cart-item h4{font-size:16px}
+  .qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .qty button{width:28px;height:28px;border:1px solid var(--terra);background:#fff;border-radius:6px;cursor:pointer;font-size:16px}
+  .remove{color:#9b1c1c;background:none;border:none;cursor:pointer;font-size:13px;text-decoration:underline;margin-top:4px}
+  .drawer-foot{padding:18px;border-top:1px solid var(--line)}
+  .drawer-foot .btn{width:100%;text-align:center}
+  .empty{text-align:center;color:var(--muted);padding:30px 0}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--espresso);color:#f6c89a;padding:12px 22px;border-radius:30px;z-index:200;display:none;font-size:15px}
+  .wa-float{position:fixed;bottom:20px;right:20px;z-index:90;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<div class="topbar">Live Music &nbsp;•&nbsp; Cafe + Restaurant &nbsp;•&nbsp; <b>11:00 AM – 9:00 PM, all 7 days</b> &nbsp;•&nbsp; GD College Road, Begusarai</div>
+
+<header>
+  <div class="logo">DHABA <span>CAFE</span><small>BEGUSARAI • CAFE &amp; RESTAURANT</small></div>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#order">Order / Book a Table</a>
+    <a href="#visit">Visit Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="order-btn" onclick="openCart()">🍽️ My Order (<span id="cart-count">0</span>)</button>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Begusarai • GD College Road</div>
+    <h1>Good food,<br><em>live music,</em><br>aur apna adda.</h1>
+    <p>Dhaba Cafe — Begusarai ki cafe + restaurant, jahan khaana, coffee aur live music ek hi jagah milte hain. Ghar baithe order karein ya table book karke aaiye.</p>
+    <a class="btn" href="#menu">View Menu ↓</a>
+    <a class="btn ghost" href="https://wa.me/917982484468?text=Namaste%2C%20mujhe%20Dhaba%20Cafe%2C%20Begusarai%20ke%20baare%20mein%20jaanna%20hai." target="_blank" rel="noopener">WhatsApp Us</a>
+    <p style="font-size:13px;margin-top:18px;color:#e8cdb2">Sample photo — dishes &amp; seating may vary</p>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="chip"><b>4.1 ★</b> &nbsp;154 ratings on Justdial</div>
+  <div class="chip"><b>₹450</b> &nbsp;for two (approx.)</div>
+  <div class="chip"><b>🎵 Live Music</b> &nbsp;while you dine</div>
+  <div class="chip"><b>11 AM – 9 PM</b> &nbsp;all 7 days</div>
+</div>
+
+<section id="menu">
+  <h2>Our Menu</h2>
+  <div class="rule"></div>
+  <p class="sub">Cafe favourites aur restaurant classics — add items to your order and send it on WhatsApp. Prices on enquiry; final price WhatsApp par confirm hoga.</p>
+  <div class="filters">
+    <button class="active" onclick="filterCat('all',this)">All</button>
+    <button onclick="filterCat('starters',this)">Starters</button>
+    <button onclick="filterCat('mains',this)">Main Course</button>
+    <button onclick="filterCat('desserts',this)">Desserts</button>
+    <button onclick="filterCat('beverages',this)">Beverages</button>
+  </div>
+  <div class="grid" id="product-grid"></div>
+  <p class="note">* All photos are sample photos. No dish prices listed — every dish is "Price on Enquiry". Confirm price &amp; availability on WhatsApp before ordering.</p>
+</section>
+
+<section id="order">
+  <h2>Order or Book a Table</h2>
+  <div class="rule"></div>
+  <p class="sub">Home delivery chahiye ya cafe mein baith kar khaana hai — mode chunein, items add karein, aur order WhatsApp par bhej dein.</p>
+  <div class="mode-toggle">
+    <button id="mode-delivery" class="active" onclick="setMode('delivery')">🏠 Home Delivery</button>
+    <button id="mode-table" onclick="setMode('table')">🍽️ Table Order (Dine-In)</button>
+  </div>
+  <p class="mode-note" id="mode-note">Home Delivery — Begusarai mein ghar baithe order karein.</p>
+  <form onsubmit="return sendOrder(event)" style="max-width:640px;margin:0 auto">
+    <label for="o-name">Your Name</label>
+    <input id="o-name" type="text" required placeholder="e.g. Ramesh Kumar">
+    <label for="o-phone">Your Phone Number</label>
+    <input id="o-phone" type="tel" required placeholder="e.g. 98765 43210">
+    <div id="table-field" style="display:none">
+      <label for="o-table">Choose Your Table</label>
+      <select id="o-table">
+        <option>T1</option><option>T2</option><option>T3</option><option>T4</option><option>T5</option><option>T6</option>
+        <option>T7</option><option>T8</option><option>T9</option><option>T10</option><option>T11</option><option>T12</option>
+      </select>
+      <p style="font-size:14px;color:var(--leaf);margin-top:6px">✓ Table order mein NO delivery charge aur NO minimum order.</p>
+    </div>
+    <div id="address-field">
+      <label for="o-address">Delivery Address</label>
+      <textarea id="o-address" rows="2" placeholder="e.g. House no., street, area, Begusarai"></textarea>
+    </div>
+    <label for="o-note">Anything else? (optional)</label>
+    <textarea id="o-note" rows="3" placeholder="e.g. Kam mirch, extra cheese, birthday celebration…"></textarea>
+    <button class="btn" type="submit" style="width:100%;margin-top:18px">Send Order on WhatsApp →</button>
+    <p style="font-size:13.5px;color:var(--muted);text-align:center;margin-top:12px">Order items add karne ke liye menu se "Add to Order" dabayein — ya bina items ke bhi enquiry bhej sakte hain.</p>
+  </form>
+</section>
+
+<section>
+  <div class="music">
+    <h2>🎵 Live Music Evenings</h2>
+    <div class="rule" style="background:#f6c89a"></div>
+    <p>Dhaba Cafe mein khaane ke saath live music ka maza — doston aur family ke saath ek shaam jo yaad rahe. Table book karke aaiye, aur apni favourite dish order karein.</p>
+    <a class="btn light" href="#order">Book a Table →</a>
+  </div>
+</section>
+
+<section>
+  <h2>Inside Dhaba Cafe</h2>
+  <div class="rule"></div>
+  <p class="sub">Cafe ki seating, ambience aur khaane ki jhalak — aaiye, baithiye, aur live music ke saath enjoy kijiye.</p>
+  <div class="gallery">
+    <div><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80&auto=format&fit=crop" alt="Cafe interior — sample photo" loading="lazy"><p>Sample photo — cafe seating</p></div>
+    <div><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900&q=80&auto=format&fit=crop" alt="Restaurant dining area — sample photo" loading="lazy"><p>Sample photo — dining area</p></div>
+    <div><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80&auto=format&fit=crop" alt="Restaurant table setting — sample photo" loading="lazy"><p>Sample photo — table setting</p></div>
+    <div><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=900&q=80&auto=format&fit=crop" alt="Cafe bar counter — sample photo" loading="lazy"><p>Sample photo — cafe counter</p></div>
+  </div>
+</section>
+
+<section id="visit">
+  <h2>Visit Us</h2>
+  <div class="rule"></div>
+  <div class="two-col">
+    <div>
+      <span class="open-pill" id="open-pill">Checking hours…</span>
+      <table class="hours" id="hours-table"></table>
+      <p style="margin-top:16px"><b>Address:</b> GD College Road, near Mamta Hotel, Begusarai, Bihar</p>
+      <p><b>Phone:</b> <a href="tel:+917982484468">+91 79824 84468</a></p>
+      <p><b>Cost for two:</b> ₹450 (approx.) &nbsp;•&nbsp; <b>Rating:</b> 4.1 ★ (154 ratings)</p>
+      <div class="call-row">
+        <a class="btn" href="tel:+917982484468">📞 Call the Cafe</a>
+        <a class="btn ghost" style="color:#111;border-color:var(--terra)" href="https://www.google.com/maps/search/?api=1&amp;query=Dhaba+Cafe+GD+College+Road+Begusarai+Bihar" target="_blank" rel="noopener">Get Directions →</a>
+      </div>
+    </div>
+    <div>
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=80&auto=format&fit=crop" alt="Food at the cafe — sample photo" style="width:100%;border-radius:18px">
+      <p style="font-size:13px;color:var(--muted);margin-top:6px">Sample photo</p>
+      <p style="margin-top:14px">GD College Road par, Mamta Hotel ke paas — Begusarai mein cafe + restaurant aur live music, subah 11 baje se raat 9 baje tak, haftay ke saaton din.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="rule"></div>
+  <p class="sub">Table book karni ho, home delivery chahiye ho, ya menu ke baare mein poochna ho — seedha WhatsApp ya call karein.</p>
+  <div style="max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center">
+    <p style="font-size:19px"><b>Dhaba Cafe</b> — GD College Road, near Mamta Hotel, Begusarai, Bihar</p>
+    <p style="margin:10px 0"><b>Phone / WhatsApp:</b> <a href="tel:+917982484468" style="color:var(--terra-deep);font-weight:bold">+91 79824 84468</a></p>
+    <p><b>Hours:</b> 11:00 AM – 9:00 PM, all 7 days</p>
+    <div class="call-row" style="justify-content:center">
+      <a class="btn" href="https://wa.me/917982484468?text=Namaste%2C%20mujhe%20Dhaba%20Cafe%2C%20Begusarai%20mein%20table%20book%20karni%20hai." target="_blank" rel="noopener">WhatsApp Us</a>
+      <a class="btn ghost" style="color:#111;border-color:var(--terra)" href="tel:+917982484468">📞 Call Now</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><b style="color:#f6c89a">DHABA CAFE</b> — Cafe &amp; Restaurant with Live Music, Begusarai</p>
+  <p>GD College Road, near Mamta Hotel, Begusarai, Bihar • <a href="tel:+917982484468">+91 79824 84468</a> • 11:00 AM – 9:00 PM, all 7 days</p>
+  <p style="margin-top:10px">Demo website by Web Wala, Gaya. All photos are sample photos; dish prices on enquiry — confirm on WhatsApp.</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/917982484468?text=Namaste%2C%20mujhe%20Dhaba%20Cafe%2C%20Begusarai%20se%20baat%20karni%20hai." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+
+<div class="drawer" id="cart-drawer">
+  <div class="drawer-head"><h3 style="font-size:20px">Your Order</h3><button onclick="closeCart()" aria-label="Close order">✕</button></div>
+  <div class="drawer-body" id="cart-items"></div>
+  <div class="drawer-foot">
+    <p style="font-size:14px;color:var(--muted);margin-bottom:12px">Prices on enquiry — final price WhatsApp par confirm hoga. Table order (T1–T12) mein no delivery charge, no minimum order.</p>
+    <a class="btn" id="wa-order-btn" href="#" target="_blank" rel="noopener">Order on WhatsApp →</a>
+    <button class="add-btn" style="width:100%;margin-top:10px" onclick="clearCart()">Clear Order</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var PRODUCTS = [
+  {id:1, cat:'starters', name:'Veg Starters Platter', desc:'Cafe-style veg starters — chai/coffee ke saath perfect beginning.', img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80&auto=format&fit=crop'},
+  {id:2, cat:'mains', name:'Cafe Pizza', desc:'Fresh base, melted cheese aur cafe-style toppings — share karke khaane ke liye best.', img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&q=80&auto=format&fit=crop'},
+  {id:3, cat:'mains', name:'Cafe Burger', desc:'Soft bun, fresh veggies aur cafe-style patty — fries ke saath.', img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&q=80&auto=format&fit=crop'},
+  {id:4, cat:'mains', name:'Main Course Special', desc:'Restaurant-style main course — roti/rice ke saath, family dinner ke liye.', img:'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=80&auto=format&fit=crop'},
+  {id:5, cat:'starters', name:'Fresh Salad Bowl', desc:'Fresh veggies aur light dressing — halka aur healthy option.', img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&q=80&auto=format&fit=crop'},
+  {id:6, cat:'desserts', name:'Dessert of the Day', desc:'Meetha ending — cafe ke dessert specials mein se aaj ka pick.', img:'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900&q=80&auto=format&fit=crop'},
+  {id:7, cat:'beverages', name:'Cafe Coffee', desc:'Freshly brewed coffee — morning ho ya shaam, har time ka saathi.', img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&q=80&auto=format&fit=crop'},
+  {id:8, cat:'beverages', name:'Cold Coffee / Shake', desc:'Thanda, creamy aur refreshing — garmi mein ya dessert ke saath.', img:'https://images.unsplash.com/photo-1544148103-0773bf10d330?w=900&q=80&auto=format&fit=crop'},
+  {id:9, cat:'desserts', name:'Pancakes / Breakfast Plate', desc:'Soft pancakes aur breakfast favourites — brunch ke liye perfect.', img:'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=900&q=80&auto=format&fit=crop'},
+  {id:10, cat:'beverages', name:'Breakfast & Hot Beverages', desc:'Subah ki shuruaat — hot beverage aur breakfast plate, cafe style.', img:'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=900&q=80&auto=format&fit=crop'}
+];
+var HOURS = [
+  {day:'Sunday', open:660, close:1260},
+  {day:'Monday', open:660, close:1260},
+  {day:'Tuesday', open:660, close:1260},
+  {day:'Wednesday', open:660, close:1260},
+  {day:'Thursday', open:660, close:1260},
+  {day:'Friday', open:660, close:1260},
+  {day:'Saturday', open:660, close:1260}
+];
+var cart = [];
+var orderMode = 'delivery';
+function findProduct(id){ for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id===id) return PRODUCTS[i]; } return null; }
+function cartCount(){ var c=0; for(var i=0;i<cart.length;i++){ c+=cart[i].qty; } return c; }
+function addToCart(id){ for(var i=0;i<cart.length;i++){ if(cart[i].id===id){ cart[i].qty++; renderCart(); return; } } cart.push({id:id, qty:1}); renderCart(); }
+function changeQty(id, d){ for(var i=0;i<cart.length;i++){ if(cart[i].id===id){ cart[i].qty+=d; if(cart[i].qty<=0){ cart.splice(i,1); } renderCart(); return; } } }
+function removeItem(id){ for(var i=0;i<cart.length;i++){ if(cart[i].id===id){ cart.splice(i,1); renderCart(); return; } } }
+function clearCart(){ cart=[]; renderCart(); }
+function catLabel(cat){ return cat==='starters'?'Starters':(cat==='mains'?'Main Course':(cat==='desserts'?'Desserts':'Beverages')); }
+function setMode(mode){
+  orderMode = mode;
+  document.getElementById('mode-delivery').classList.toggle('active', mode==='delivery');
+  document.getElementById('mode-table').classList.toggle('active', mode==='table');
+  document.getElementById('table-field').style.display = mode==='table' ? 'block' : 'none';
+  document.getElementById('address-field').style.display = mode==='delivery' ? 'block' : 'none';
+  document.getElementById('mode-note').textContent = mode==='table'
+    ? 'Table Order (T1–T12) — NO delivery charge, NO minimum order. Cafe mein baith kar khaayein.'
+    : 'Home Delivery — Begusarai mein ghar baithe order karein.';
+  renderCart();
+}
+function waOrderText(){
+  var lines=['Namaste, main Dhaba Cafe, Begusarai se order karna chahta/chahti hoon:',''];
+  if(orderMode==='table'){
+    lines.push('Mode: Table Order — Table ' + document.getElementById('o-table').value);
+    lines.push('Note: Table order — no delivery charge, no minimum order.');
+  } else {
+    lines.push('Mode: Home Delivery');
+  }
+  lines.push('');
+  if(cart.length===0){ lines.push('(Koi item select nahi kiya — menu aur price ke baare mein jaanna hai.)'); }
+  for(var i=0;i<cart.length;i++){ var p=findProduct(cart[i].id); if(p) lines.push('• '+p.name+' x '+cart[i].qty+' — Price on Enquiry'); }
+  lines.push('');
+  lines.push('Kripya price aur availability confirm karein.');
+  return lines.join('\n');
+}
+function renderProducts(filter){
+  var grid=document.getElementById('product-grid'); if(!grid) return;
+  var html='';
+  for(var i=0;i<PRODUCTS.length;i++){
+    var p=PRODUCTS[i];
+    if(filter && filter!=='all' && p.cat!==filter) continue;
+    html+='<div class="card"><img src="'+p.img+'" alt="'+p.name+' — sample photo" loading="lazy">'
+      +'<div class="card-body"><span class="tag">'+catLabel(p.cat)+' • Sample photo</span>'
+      +'<h3>'+p.name+'</h3><p class="desc">'+p.desc+'</p>'
+      +'<div class="price">Price on Enquiry</div>'
+      +'<button class="add-btn" onclick="addToCart('+p.id+');showToast(\'Added to order\')">Add to Order</button></div></div>';
+  }
+  grid.innerHTML=html;
+}
+function filterCat(cat, btn){
+  var btns=document.querySelectorAll('.filters button');
+  for(var i=0;i<btns.length;i++){ btns[i].classList.remove('active'); }
+  if(btn) btn.classList.add('active');
+  renderProducts(cat);
+}
+function renderCart(){
+  var cc=document.getElementById('cart-count'); if(cc) cc.textContent=cartCount();
+  var box=document.getElementById('cart-items'); if(!box) return;
+  if(cart.length===0){
+    box.innerHTML='<p class="empty">Your order is empty.<br>Add dishes from the menu to order on WhatsApp.</p>';
+  } else {
+    var html='';
+    for(var i=0;i<cart.length;i++){
+      var p=findProduct(cart[i].id); if(!p) continue;
+      html+='<div class="cart-item"><img src="'+p.img+'" alt="'+p.name+'">'
+        +'<div style="flex:1"><h4>'+p.name+'</h4><div>Price on Enquiry</div>'
+        +'<div class="qty"><button onclick="changeQty('+p.id+',-1)">−</button><span>'+cart[i].qty+'</span><button onclick="changeQty('+p.id+',1)">+</button></div>'
+        +'<button class="remove" onclick="removeItem('+p.id+')">Remove</button></div></div>';
+    }
+    box.innerHTML=html;
+  }
+  var wa=document.getElementById('wa-order-btn');
+  if(wa){
+    if(cart.length===0){ wa.href='#'; wa.onclick=function(e){ e.preventDefault(); showToast('Order is empty — add a dish first'); return false; }; }
+    else { wa.href='https://wa.me/917982484468?text='+encodeURIComponent(waOrderText()); wa.onclick=null; }
+  }
+}
+function openCart(){ document.getElementById('cart-drawer').classList.add('open'); }
+function closeCart(){ document.getElementById('cart-drawer').classList.remove('open'); }
+function showToast(msg){ var t=document.getElementById('toast'); if(!t) return; t.textContent=msg; t.style.display='block'; setTimeout(function(){ t.style.display='none'; },1800); }
+function sendOrder(e){
+  e.preventDefault();
+  var name=document.getElementById('o-name').value.trim();
+  var phone=document.getElementById('o-phone').value.trim();
+  var note=document.getElementById('o-note').value.trim();
+  var lines=['Namaste, main '+name+' hoon ('+phone+').'];
+  if(orderMode==='table'){
+    lines.push('Mode: Table Order — Table ' + document.getElementById('o-table').value + ' (no delivery charge, no minimum order)');
+  } else {
+    var addr=document.getElementById('o-address').value.trim();
+    lines.push('Mode: Home Delivery');
+    if(addr) lines.push('Delivery address: '+addr);
+  }
+  lines.push('');
+  if(cart.length===0){ lines.push('(Koi item select nahi kiya — menu aur price ke baare mein jaanna hai.)'); }
+  for(var i=0;i<cart.length;i++){ var p=findProduct(cart[i].id); if(p) lines.push('• '+p.name+' x '+cart[i].qty+' — Price on Enquiry'); }
+  if(note) lines.push('', 'Note: '+note);
+  lines.push('', 'Kripya price aur availability confirm karein.');
+  window.open('https://wa.me/917982484468?text='+encodeURIComponent(lines.join('\n')),'_blank');
+  return false;
+}
+function fmtTime(mins){ var h=Math.floor(mins/60); var m=mins%60; var ap=h>=12?'PM':'AM'; var hh=h%12; if(hh===0) hh=12; return hh+':'+(m<10?'0':'')+m+' '+ap; }
+function renderHours(){
+  var tbl=document.getElementById('hours-table'); if(!tbl) return;
+  var today=new Date().getDay();
+  var now=new Date(); var mins=now.getHours()*60+now.getMinutes();
+  var html='';
+  for(var i=0;i<HOURS.length;i++){
+    var idx=(i+1)%7;
+    var h=HOURS[i];
+    var hrs=fmtTime(h.open)+' – '+fmtTime(h.close);
+    html+='<tr'+(idx===today?' class="today"':'')+'><td>'+HOURS[i].day+(idx===today?' (Today)':'')+'</td><td>'+hrs+'</td></tr>';
+  }
+  tbl.innerHTML=html;
+  var pill=document.getElementById('open-pill');
+  if(pill){
+    var h=HOURS[(today+6)%7];
+    var open=mins>=h.open && mins<h.close;
+    pill.textContent=open?'● Open Now — closes 9:00 PM':'● Closed Now — opens 11:00 AM';
+    pill.className='open-pill '+(open?'open':'closed');
+  }
+}
+renderProducts('all');
+renderCart();
+renderHours();
+</script>
+</body>
+</html>
